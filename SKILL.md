@@ -16,27 +16,21 @@ description: 当用户的回复本体只有一个英语单词或一个英语词�
 - 用户回复是完整的英语句子、问句、段落、文章：**不触发**，按普通对话处理。
 - 一行内出现多个互不关联的单词（非约定俗成的词组）：不视为单条输入，按普通对话处理。
 - 大小写不敏感；专有名词、缩写（如 `NASA`、`per se`）同样按单词/词组处理，释义需体现其专有含义。
-- 触发后，首先输出该输入内容，空一格，然后贴上 `#card` 标签，如 `- foo #card`。该标题行之后的所有输出内容相对标题行缩进一级。
 
 ## 词条标记格式
 
-输出时，每个词条的标题行必须加上 `#card` 标记：
-
 ```
-- <词条内容> #card
-```
-
 示例：
 
 ```
-- perplex #card
+- perplex
 ```
 
 多行输入时，每个词条独立一行：
 
 ```
-- perplex #card
-- enforce #card
+- perplex
+- enforce
 ```
 
 标签与词条之间空一格。标题行之后的所有输出内容均相对标题行缩进一级。
@@ -59,7 +53,7 @@ description: 当用户的回复本体只有一个英语单词或一个英语词�
 #### 派生关系（同一词族）
 
 ```
-- enforce enforced enforcement #card
+- enforce enforced enforcement
   - 发音：英 /ɪnˈfɔːs/；美 /ɪnˈfɔːrs/。
   - 词义比较
     - enforce (v.)：强制执行；实施
@@ -83,7 +77,7 @@ description: 当用户的回复本体只有一个英语单词或一个英语词�
 #### 易混淆关系（不同词族）
 
 ```
-- strike vs strive vs stroke #card
+- strike vs strive vs stroke
   - 发音
     - strike 英 /straɪk/；美 /straɪk/
     - strive 英 /straɪv/；美 /straɪv/
@@ -116,12 +110,12 @@ description: 当用户的回复本体只有一个英语单词或一个英语词�
 
 ```
 - try to do something
-  try doing something #card
+  try doing something
 ```
 
 ## 输出结构（按顺序）
 
-对每个输入词条，依次输出以下内容；每一类内容至少占一个独立的无序列表项。该无序列表项相较于带 `#card` 标签的输入内容原文，应该缩进一级：
+对每个输入词条，依次输出以下内容；每一类内容至少占一个独立的无序列表项。该无序列表项相较于输入内容原文，应该缩进一级：
 
 1. 发音：用国际音标（IPA）标注，英式与美式都要给出（若适用）：`发音：英 /.../；美 /.../。`
 2. 中文释义：必须包含词性标注。不同词性、或同一词性下含义差异较大的释义，各另起一行、各占一个列表项。词性标注规则见「词性标注表」；词组用中文「词组」标注，不在表内的词性用中文描述。
@@ -161,7 +155,6 @@ description: 当用户的回复本体只有一个英语单词或一个英语词�
 - 一行内能展示完的内容：在描述性词语（如「近义词」「反义词」）后加冒号，与内容同行呈现。
 - 一行内展示不完的内容：拆成多行，**不加冒号**，用缩进嵌套的无序列表呈现（参照「例句」「常用固定搭配」的示例写法）。
 - 不同的输出内容至少应处于不同的无序列表项中。
-- 标题行 `- <词条内容> #card` 之后的所有输出内容相对标题行缩进一级。
 
 ## 例句格式
 
@@ -194,7 +187,7 @@ perplex
 输出：
 
 ```
-- perplex #card
+- perplex
   - 发音：英 /pəˈpleks/；美 /pərˈpleks/。
   - v. 使困惑；使迷惑；使为难。
   - v. 使复杂化；使难解。
@@ -232,7 +225,7 @@ enforcement
 输出：
 
 ```
-- enforce enforced enforcement #card
+- enforce enforced enforcement
   - 发音：英 /ɪnˈfɔːs/；美 /ɪnˈfɔːrs/。
   - 词义比较
     - enforce (v.)：强制执行；实施
@@ -266,7 +259,7 @@ stroke
 输出：
 
 ```
-- strike vs strive vs stroke #card
+- strike vs strive vs stroke
   - 发音
     - strike 英 /straɪk/；美 /straɪk/
     - strive 英 /straɪv/；美 /straɪv/
@@ -305,7 +298,7 @@ try doing something
 
 ```
 - try to do something
-  try doing something #card
+  try doing something
   - 发音：英 /traɪ tuː duː/；美 /traɪ tu du/。
   - 词义比较
     - try to do something (phr.)：努力做某事（强调意图和尝试，不一定成功）
@@ -341,7 +334,7 @@ enforced
 enforcement
 ```
 
-输出：合并为一个 `- enforce enforced enforcement #card` 输出块。
+输出：合并为一个 `- enforce enforced enforcement` 输出块。
 
 ## 注意事项
 
